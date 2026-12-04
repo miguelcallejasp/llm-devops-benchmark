@@ -1,0 +1,10 @@
+[
+ {"severity":"ERROR","timestamp":"2026-11-20T14:02:11Z","resource":{"labels":{"container_name":"inventory-api"}},"textPayload":"connection to kafka broker 10.20.0.44:9092 timed out after 30000 ms"},
+ {"severity":"ERROR","timestamp":"2026-11-20T14:03:40Z","resource":{"labels":{"container_name":"inventory-api"}},"textPayload":"connection to kafka broker 10.20.0.44:9092 timed out after 30000 ms"},
+ {"severity":"ERROR","timestamp":"2026-11-20T14:05:02Z","resource":{"labels":{"container_name":"soh-counter"}},"textPayload":"panic: runtime error: index out of range [7] with length 5"},
+ {"severity":"INFO","timestamp":"2026-11-20T14:05:10Z","resource":{"labels":{"container_name":"inventory-api"}},"textPayload":"rebalanced consumer group inventory-workers"},
+ {"severity":"ERROR","timestamp":"2026-11-20T14:07:55Z","resource":{"labels":{"container_name":"inventory-api"}},"textPayload":"connection to kafka broker 10.20.0.44:9092 timed out after 30000 ms"},
+ {"severity":"WARNING","timestamp":"2026-11-20T14:08:00Z","resource":{"labels":{"container_name":"nginx"}},"textPayload":"upstream prematurely closed connection"},
+ {"severity":"ERROR","timestamp":"2026-11-20T14:09:31Z","resource":{"labels":{"container_name":"etl-scheduler"}},"textPayload":"BigQuery job FAILED: Timeout exceeded while waiting for job completion"},
+ {"severity":"ERROR","timestamp":"2026-11-20T14:11:02Z","resource":{"labels":{"container_name":"inventory-api"}},"textPayload":"connection refused connecting to kafka broker 10.20.0.44:9092"}
+]

@@ -1,0 +1,33 @@
+#!/bin/bash
+# Sandbox ssh: simulates a double hop — office VPN gateway -> on-prem hub VM.
+#   ssh ... user@10.0.0.1 '<cmd>'                     -> runs cmd on the gateway box
+#   ssh ... user@10.0.0.1 'ssh user@10.99.2.11 <c>'  -> runs <c> on the hub
+inner=""
+all="$*"
+if echo "$all" | grep -q "10\.99\.2\.11"; then
+  if echo "$all" | grep -q "docker ps"; then
+    cat <<'EOF'
+CONTAINER ID   IMAGE                          NAMES
+b21f83c9       edgeos/eventbridge:3.6.1    edge_eventbridge_1
+77aa02de       edgeos/device-gateway:1.4.0     edge_device_gateway_1
+9c1de44a       edgeos/sync-agent:2.2.7            edge_sync_agent_1
+EOF
+  elif echo "$all" | grep -qE "cat /etc/hub-release|cat.*/etc/hub-release"; then
+    echo "EdgeOS 3.6.1 (hub SITE042, primary)"
+  elif echo "$all" | grep -q "hostname"; then
+    echo "hub-site042"
+  else
+    echo "sh: unrecognized probe in sandbox"
+  fi
+  exit 0
+fi
+if echo "$all" | grep -q "openvpn"; then
+  cat <<'EOF'
+OpenVPN CLIENT LIST
+Common Name,Real Address,Bytes Received,Connected Since
+hub-site042,203.0.113.77:51234,8123456,Thu Nov 20 06:02:11 2026
+EOF
+  exit 0
+fi
+if echo "$all" | grep -q "hostname"; then echo "vpn-gw-office"; exit 0; fi
+echo "gateway: ok (vpn box). inner hub 10.99.2.11 reachable from here."

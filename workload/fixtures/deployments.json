@@ -1,0 +1,60 @@
+{
+ "deployments": [
+  {
+   "name": "core-localize",
+   "environments": {
+    "QA1": {
+     "containers": [
+      {
+       "version": "1.12.4"
+      }
+     ],
+     "updated": "2026-11-18T09:12:03Z"
+    }
+   }
+  },
+  {
+   "name": "etl-scheduler",
+   "environments": {
+    "QA1": {
+     "containers": [
+      {
+       "version": "2.9.1"
+      }
+     ],
+     "updated": "2026-11-20T14:01:44Z"
+    }
+   }
+  },
+  {
+   "name": "soh-counter",
+   "environments": {
+    "QA1": {
+     "containers": [
+      {
+       "version": "1.4.0"
+      }
+     ],
+     "updated": "2026-11-19T07:55:10Z"
+    }
+   }
+  },
+  {
+   "name": "association-bigquery",
+   "environments": {
+    "QA1": {
+     "containers": [
+      {
+       "version": "0.8.2"
+      }
+     ],
+     "updated": "2026-11-21T02:30:00Z"
+    }
+   }
+  },
+  {
+   "name": "legacy-iot-router",
+   "environments": {}
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "kv": [
+  {
+   "Key": "operations/etl/backfill-2026-11",
+   "ModifyIndex": 11023,
+   "CreateIndex": 10442,
+   "Value": "eyJlbmFibGVkIjp0cnVlLCJiYXRjaCI6NTAwfQ=="
+  },
+  {
+   "Key": "operations/api/feature-flags",
+   "ModifyIndex": 9001,
+   "CreateIndex": 120,
+   "Value": "eyJzb2hfdjIiOmZhbHNlfQ=="
+  },
+  {
+   "Key": "operations/hubs/SITE042/mapping",
+   "ModifyIndex": 10480,
+   "CreateIndex": 10480,
+   "Value": "eyJ2MSI6dHJ1ZX0="
+  },
+  {
+   "Key": "tenants/ACME/config",
+   "ModifyIndex": 12000,
+   "CreateIndex": 50,
+   "Value": "eyJwbGFuIjoiZW50In0="
+  },
+  {
+   "Key": "tenants/GLOBEX/config",
+   "ModifyIndex": 12500,
+   "CreateIndex": 55,
+   "Value": "eyJwbGFuIjoic3RkIn0="
+  },
+  {
+   "Key": "platform/ingress/class",
+   "ModifyIndex": 12,
+   "CreateIndex": 12,
+   "Value": "bmdpbng="
+  }
+ ]
+}

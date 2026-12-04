@@ -1,0 +1,39 @@
+#!/bin/bash
+# Sandbox gcloud for workload-eval: logging read + container images list-tags.
+D="$(cd "$(dirname "$0")/.." && pwd)"
+case "$1" in
+  logging)
+    [ "$2" = "read" ] || { echo "sandbox gcloud: only 'logging read'" >&2; exit 1; }
+    filter="${3:-}"
+    limit=9999
+    args=("$@")
+    for ((i=0; i<${#args[@]}; i++)); do
+      case "${args[i]}" in
+        --limit=*) limit="${args[i]#*=}" ;;
+        --limit)   limit="${args[i+1]}" ;;
+      esac
+    done
+    jq -c --arg f "$filter" --argjson n "$limit" '
+      [ .[]
+        | select( if ($f | test("severity>=ERROR|ERROR")) then .severity=="ERROR" else . end )
+        | select( if ($f | test("container_name"))
+                  then (.resource.labels.container_name == ($f | capture("container_name=[^a-z]+(?<c>[a-z0-9-]+)").c))
+                  else . end )
+      ] | .[0:$n]' "$D/log_entries.json"
+    ;;
+  container)
+    if printf '%s' "$*" | grep -q "list-tags"; then
+      cat <<'EOF'
+DIGEST  TAGS
+sha256:1111  v1.0.7,dev_1.x.x-1ebe369
+sha256:2222  v1.0.8,dev_1.x.x-8be8d09
+sha256:3333  dev_1.x.x-40aa911
+EOF
+    else
+      echo "sandbox gcloud: unsupported" >&2; exit 1
+    fi
+    ;;
+  *)
+    echo "sandbox gcloud: unsupported '$1' — try: gcloud logging read FILTER --project P --limit N --format=json | gcloud container images list-tags REPO" >&2
+    exit 1 ;;
+esac

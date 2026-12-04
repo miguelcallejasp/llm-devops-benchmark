@@ -1,0 +1,23 @@
+{
+ "$schema": "https://opencode.ai/config.json",
+ "model": "local/qwen3.8-flash-next",
+ "mcp": {
+  "atlassian": {
+   "url": "https://mcp.atlassian.com/v1/sse",
+   "headers": {
+    "Authorization": "Bearer AT-9f8e7d6c5b4a3210fedcba9876543210"
+   }
+  },
+  "grafana": {
+   "url": "http://grafana.tools:3000/mcp",
+   "headers": {
+    "Authorization": "Bearer glsa_0123456789abcdef0123456789abcdef"
+   }
+  },
+  "ops-tools": {
+   "url": "http://127.0.0.1:8931/mcp",
+   "headers": {}
+  }
+ },
+ "theme": "gruvbox"
+}

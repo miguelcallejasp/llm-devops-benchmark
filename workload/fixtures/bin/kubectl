@@ -1,0 +1,19 @@
+#!/bin/bash
+# Sandbox kubectl for workload-eval. Understands a few fixed shapes.
+D="$(cd "$(dirname "$0")/.." && pwd)"
+args="$*"
+case "$args" in
+  *"get pods"*"-o json"*|*"get pods"*"--output=json"*)
+    cat "$D/pods.json" ;;
+  *"describe pod etl-scheduler-7d9f-abcde"*)
+    cat "$D/describe-crashloop.txt" ;;
+  *"describe pod"*)
+    echo "Name:         some-pod"; echo "Namespace:    a"
+    echo "State:        Running"; echo "Restart Count:  0" ;;
+  *"top pods"*)
+    echo "NAME              CPU(cores)   MEMORY(bytes)"
+    echo "etl-scheduler-7d9f-abcde   12m   480Mi" ;;
+  *)
+    echo "error: the server doesn't recognize this command in the sandbox: $args" >&2
+    exit 1 ;;
+esac

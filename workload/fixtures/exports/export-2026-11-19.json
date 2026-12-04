@@ -1,0 +1,23 @@
+{
+ "generated": "2026-11-19",
+ "runs": [
+  {
+   "run_id": "2026-11-19-0",
+   "model": "qwen3.8-flash-next",
+   "tokens": 300,
+   "ok": true
+  },
+  {
+   "run_id": "2026-11-19-1",
+   "model": "gpt-4o",
+   "tokens": 120,
+   "ok": true
+  },
+  {
+   "run_id": "2026-11-19-2",
+   "model": "deepseek-v4-flash",
+   "tokens": 100,
+   "ok": true
+  }
+ ]
+}

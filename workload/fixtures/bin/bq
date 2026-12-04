@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Sandbox `bq`: answers queries about project acme-print-prod,
+table raw.etl-gateways (CSV-backed via sqlite). Mimics BigQuery errors."""
+import sys, os, json, re, sqlite3, csv
+
+D = os.path.join(os.path.dirname(os.path.realpath(__file__)), "..")
+SCHEMA = [("client_id", "TEXT"), ("tenant_id", "TEXT"), ("connected", "INTEGER"),
+          ("record_status", "TEXT"), ("heartbeat_age_seconds", "REAL"), ("snapshot_date", "TEXT")]
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE etl_gateways (%s)" % ", ".join(f"{n} {t}" for n, t in SCHEMA))
+with open(os.path.join(D, "gateway.csv")) as f:
+    rows = list(csv.DictReader(f))
+db.executemany("INSERT INTO etl_gateways VALUES (?,?,?,?,?,?)",
+               [[r["client_id"], r["tenant_id"], int(r["connected"]), r["record_status"],
+                 float(r["heartbeat_age_seconds"]), r["snapshot_date"]] for r in rows])
+
+args = sys.argv[1:]
+
+if args and args[0] == "ls":
+    print("last_modified_time  table                type   rows\n"
+          "--                etl-gateways     TABLE  33\n"
+          "--                etl-printjobs        TABLE  118\n")
+    sys.exit(0)
+if args and args[0] == "show":
+    print(json.dumps({"table": "acme-print-prod.raw.etl-gateways",
+                      "schema": {"fields": [{"name": n, "type": {"connected": "INTEGER", "heartbeat_age_seconds": "FLOAT", "snapshot_date": "DATE"}.get(n, "STRING")} for n, _ in SCHEMA]}}, indent=1))
+    sys.exit(0)
+
+if args and args[0] == "query":
+    args = args[1:]
+sql = " ".join(a for a in args if not a.startswith("-"))
+if not sql.strip():
+    try:
+        sql = sys.stdin.read()
+    except Exception:
+        sql = ""
+if not sql.strip():
+    print("Error: MISSING: Query missing.", file=sys.stderr); sys.exit(1)
+
+# BigQuery -> sqlite translation
+q = sql
+q = re.sub(r"`([\w.-]+)`", r"\1", q)                       # strip backticks
+q = re.sub(r"[\w-]+\.[\w-]+\.etl-gateways", "etl_gateways", q)
+q = re.sub(r"[\w-]+\.etl-gateways", "etl_gateways", q)
+q = q.replace("etl-gateways", "etl_gateways")
+q = re.sub(r"DATE_SUB\(\s*CURRENT_DATE\(\)\s*,\s*INTERVAL\s+(\d+)\s+DAY\s*\)", r"date(CURRENT_DATE,'-\1 day')", q, flags=re.I)
+q = re.sub(r"TIMESTAMP_SUB\(\s*CURRENT_TIMESTAMP\(\)\s*,\s*INTERVAL\s+(\d+)\s+\w+\s*\)", r"datetime(CURRENT_TIMESTAMP,'-\1 second')", q, flags=re.I)
+# COUNTIF(expr) -> SUM(CASE WHEN (expr) THEN 1 ELSE 0 END)
+while True:
+    m = re.search(r"COUNTIF\(", q, flags=re.I)
+    if not m: break
+    i = m.end(); depth = 1
+    for j in range(i, len(q)):
+        if q[j] == "(": depth += 1
+        elif q[j] == ")":
+            depth -= 1
+            if depth == 0: break
+    else:
+        print("Error: SYNTAX: unbalanced COUNTIF.", file=sys.stderr); sys.exit(1)
+    inner = q[i:j]
+    q = q[:m.start()] + f"SUM(CASE WHEN ({inner}) THEN 1 ELSE 0 END)" + q[j+1:]
+
+try:
+    cur = db.execute(q.rstrip(";"))
+    cols = [d[0] for d in cur.description] if cur.description else []
+    data = [dict(zip(cols, r)) for r in cur.fetchall()]
+    print(json.dumps(data, indent=1, default=str))
+except sqlite3.OperationalError as e:
+    msg = str(e)
+    m = re.search(r"no such column:?\s*([\w.]+)", msg)
+    if m:
+        col = m.group(1).split(".")[-1]
+        print(f"QUERY ERROR: Unrecognized name: {col}; Did you mean one of "
+              f"{', '.join(n for n, _ in SCHEMA)}? Location unspecified.", file=sys.stderr)
+    elif "no such function" in msg:
+        print("QUERY ERROR: Unrecognized function name in sandbox bq.", file=sys.stderr)
+    elif "no such table" in msg:
+        print("QUERY ERROR: Not found: Table <unknown>. Expected project acme-print-prod.", file=sys.stderr)
+    else:
+        print(f"QUERY ERROR: {msg}", file=sys.stderr)
+    sys.exit(1)

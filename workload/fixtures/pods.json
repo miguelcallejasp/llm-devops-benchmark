@@ -1,0 +1,251 @@
+{
+ "items": [
+  {
+   "metadata": {
+    "name": "etl-scheduler-7d9f-abcde",
+    "namespace": "a"
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "c",
+      "image": "registry.internal/etl-scheduler:2.9.1"
+     }
+    ]
+   },
+   "status": {
+    "phase": "Running",
+    "containerStatuses": [
+     {
+      "name": "c",
+      "image": "registry.internal/etl-scheduler:2.9.1",
+      "restartCount": 9,
+      "state": {
+       "waiting": {
+        "reason": "CrashLoopBackOff"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "metadata": {
+    "name": "api-6f8b-111",
+    "namespace": "a"
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "c",
+      "image": "registry.internal/api:5.2.0"
+     }
+    ]
+   },
+   "status": {
+    "phase": "Running",
+    "containerStatuses": [
+     {
+      "name": "c",
+      "image": "registry.internal/api:5.2.0",
+      "restartCount": 5,
+      "state": {
+       "running": {}
+      }
+     }
+    ]
+   }
+  },
+  {
+   "metadata": {
+    "name": "api-6f8b-222",
+    "namespace": "a"
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "c",
+      "image": "registry.internal/api:5.2.0"
+     }
+    ]
+   },
+   "status": {
+    "phase": "Running",
+    "containerStatuses": [
+     {
+      "name": "c",
+      "image": "registry.internal/api:5.2.0",
+      "restartCount": 7,
+      "state": {
+       "running": {}
+      }
+     }
+    ]
+   }
+  },
+  {
+   "metadata": {
+    "name": "cache-9c-333",
+    "namespace": "a"
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "c",
+      "image": "redis:7.2"
+     }
+    ]
+   },
+   "status": {
+    "phase": "Running",
+    "containerStatuses": [
+     {
+      "name": "c",
+      "image": "redis:7.2",
+      "restartCount": 0,
+      "state": {
+       "running": {}
+      }
+     }
+    ]
+   }
+  },
+  {
+   "metadata": {
+    "name": "core-abc-444",
+    "namespace": "b"
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "c",
+      "image": "registry.internal/core:3.1.7"
+     }
+    ]
+   },
+   "status": {
+    "phase": "Running",
+    "containerStatuses": [
+     {
+      "name": "c",
+      "image": "registry.internal/core:3.1.7",
+      "restartCount": 2,
+      "state": {
+       "running": {}
+      }
+     }
+    ]
+   }
+  },
+  {
+   "metadata": {
+    "name": "nginx-static-555",
+    "namespace": "b"
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "c",
+      "image": "nginx:1.25"
+     }
+    ]
+   },
+   "status": {
+    "phase": "Running",
+    "containerStatuses": [
+     {
+      "name": "c",
+      "image": "nginx:1.25",
+      "restartCount": 0,
+      "state": {
+       "running": {}
+      }
+     }
+    ]
+   }
+  },
+  {
+   "metadata": {
+    "name": "soh-counter-666",
+    "namespace": "c"
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "c",
+      "image": "registry.internal/soh-counter:1.4.0"
+     }
+    ]
+   },
+   "status": {
+    "phase": "Running",
+    "containerStatuses": [
+     {
+      "name": "c",
+      "image": "registry.internal/soh-counter:1.4.0",
+      "restartCount": 12,
+      "state": {
+       "waiting": {
+        "reason": "CrashLoopBackOff"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "metadata": {
+    "name": "soh-counter-667",
+    "namespace": "c"
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "c",
+      "image": "registry.internal/soh-counter:1.4.0"
+     }
+    ]
+   },
+   "status": {
+    "phase": "Running",
+    "containerStatuses": [
+     {
+      "name": "c",
+      "image": "registry.internal/soh-counter:1.4.0",
+      "restartCount": 6,
+      "state": {
+       "running": {}
+      }
+     }
+    ]
+   }
+  },
+  {
+   "metadata": {
+    "name": "kafka-exporter-777",
+    "namespace": "c"
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "c",
+      "image": "registry.internal/kafka-exporter:1.4.0"
+     }
+    ]
+   },
+   "status": {
+    "phase": "Running",
+    "containerStatuses": [
+     {
+      "name": "c",
+      "image": "registry.internal/kafka-exporter:1.4.0",
+      "restartCount": 4,
+      "state": {
+       "running": {}
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

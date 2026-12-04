@@ -1,0 +1,18 @@
+_format_version: "3.0"
+services:
+- name: catalog-reference-lists-update
+  url: https://www.acme-retail.example
+  connect_timeout: 60000
+  routes:
+  - name: ref-lists
+    paths: ["/reference-lists"]
+- name: core-ingress
+  url: http://core.retail.svc:8080/api
+  routes:
+  - name: core
+    paths: ["/core"]
+- name: kong-manager-auth
+  url: https://kong-auth-proxy.default.svc:8443
+  routes:
+  - name: mgr
+    paths: ["/manager"]

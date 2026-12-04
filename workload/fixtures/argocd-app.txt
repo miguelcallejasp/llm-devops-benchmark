@@ -1,0 +1,10 @@
+Name:               argocd/retail-staging
+Project:            retail
+Server:             https://kubernetes.default.svc
+Health:             Degraded
+Sync Policy:        Automated (Prune)
+Sync Status:        OutOfSync from dev/1.x.x (d41b7a2)
+Sync Status:        OutOfSync (Modified)
+GROUP  KIND        NAMESPACE     NAME            STATUS  HEALTH
+apps   Deployment  retail-sb       inventory-api  OutOfSync  Degraded
+apps   Deployment  retail-sb       soh-counter     Synced     Healthy

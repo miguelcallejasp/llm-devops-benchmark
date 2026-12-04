@@ -1,0 +1,19 @@
+Name:         etl-scheduler-7d9f-abcde
+Namespace:    a
+Containers:
+  c:
+    Image:          registry.internal/etl-scheduler:2.9.1
+    State:          Waiting
+      Reason:       CrashLoopBackOff
+    Last State:     Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+      Started:      Fri, 20 Nov 2026 11:02:11 +0000
+      Finished:     Fri, 20 Nov 2026 11:02:58 +0000
+    Restart Count:  9
+    Limits:
+      memory:  512Mi
+    Requests:
+      memory:  256Mi
+Events:
+  Warning  BackOff  12s (x18 over 6m)  kubelet  Back-off restarting failed container c in pod etl-scheduler-7d9f-abcde_a
